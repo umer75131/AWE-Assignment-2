@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>CampusConnect INSECURE demo</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header class="insecure">CampusConnect INSECURE demo (local testing only, port 3001)</header>
+<main>
+  <section>
+    <h1>Student login</h1>
+    <% if (error) { %><p class="error"><%= error %></p><% } %>
+    <% if (student) { %><p class="ok">Logged in as <%= student.full_name %> (<%= student.program %>)</p><% } %>
+    <% if (sql) { %><p class="hint">SQL executed by the server:</p><code><%= sql %></code><br><% } %>
+    <form method="post" action="/login">
+      <label>Username <input name="username"></label>
+      <label>Password <input name="password" type="password"></label>
+      <button>Log in</button>
+    </form>
+  </section>
+  <section>
+    <h1>Profile picture</h1>
+    <% if (uploaded) { %><p class="ok">Accepted "<%= uploaded.originalname %>" (<%= uploaded.mimetype %>, <%= uploaded.size %> bytes).
+      Public link: <a href="/uploads/<%= encodeURIComponent(uploaded.filename) %>">/uploads/<%= uploaded.filename %></a></p><% } %>
+    <form method="post" action="/upload" enctype="multipart/form-data">
+      <label>Any file <input type="file" name="picture"></label>
+      <button>Upload</button>
+    </form>
+  </section>
+</main>
+</body></html>

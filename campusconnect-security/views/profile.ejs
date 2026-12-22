@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>CampusConnect profile</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header>CampusConnect Student Portal (secure version, port 3000)</header>
+<main>
+  <section>
+    <h1>Welcome, <%= student.full_name %></h1>
+    <p>Username: <%= student.username %><br>Program: <%= student.program %></p>
+    <% if (student.picture) { %>
+      <img class="photo" src="/profile/picture" alt="Your profile picture">
+      <p class="hint">Stored as: <%= student.picture %></p>
+    <% } else { %><p class="hint">No profile picture yet.</p><% } %>
+    <form method="post" action="/logout"><button class="plain">Log out</button></form>
+  </section>
+  <section>
+    <h1>Profile picture</h1>
+    <% if (error) { %><p class="error" role="alert">Upload rejected: <%= error %></p><% } %>
+    <% if (saved) { %><p class="ok" role="status">Profile picture uploaded successfully.</p><% } %>
+    <form method="post" action="/profile/picture" enctype="multipart/form-data">
+      <label>JPG or PNG, up to 2 MB <input type="file" name="picture" required></label>
+      <button>Upload</button>
+    </form>
+  </section>
+</main>
+</body></html>

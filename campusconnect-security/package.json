@@ -1,0 +1,25 @@
+{
+  "name": "campusconnect-security",
+  "version": "1.0.0",
+  "description": "Assignment 2 (CLO-2): applying security controls to the CampusConnect student portal",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "insecure": "node insecure/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "express-session": "^1.19.0",
+    "helmet": "^9.0.0",
+    "multer": "^2.5.0"
+  }
+}
